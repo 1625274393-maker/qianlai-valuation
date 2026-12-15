@@ -6,6 +6,12 @@ on:
   schedule:
     - cron: "10 11 * * *"
   workflow_dispatch:
+  # 改了抓取脚本或本文件时立即跑一次做验证（每日 JSON 提交不在此列，不会循环触发）
+  push:
+    branches: [main]
+    paths:
+      - "refresh.py"
+      - ".github/workflows/refresh.yml"
 
 permissions:
   contents: write
